@@ -1,8 +1,8 @@
-install:
+stow:
   mkdir -p $HOME/.config/
   stow -t $HOME .
 
-uninstall:
+unstow:
   stow -t $HOME -D .
 
 defaults:
