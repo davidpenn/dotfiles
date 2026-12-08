@@ -3,6 +3,7 @@ require "socket"
 work = Socket.gethostname.downcase.start_with?("ssc")
 mac = OS.mac?
 
+tap "docker/tap" if mac
 tap "steipete/tap" if mac
 
 # Cloud & Infrastructure
@@ -20,6 +21,7 @@ brew "tenv"
 # Backup & Storage
 brew "autorestic"
 brew "rclone"
+brew "s5cmd"
 brew "syncthing", restart_service: :changed
 
 # Data & Databases
@@ -31,7 +33,9 @@ cask "clickhouse" if mac
 brew "cmake"
 brew "gh"
 brew "go"
+brew "hunk"
 brew "just"
+brew "mise"
 brew "neovim"
 brew "opencode"
 brew "openspec"
@@ -43,6 +47,8 @@ cask "claude-code"
 cask "codex"
 cask "steipete/tap/codexbar" if mac
 cask "jetbrains-toolbox" if mac
+cask "rex-app" if mac
+cask "docker/tap/sbx" if mac
 cask "visual-studio-code" if mac
 cask "warp" if mac
 brew "yq"
@@ -90,7 +96,7 @@ end
 
 # Personal-only (skipped on ssc machines and Linux)
 if mac && !work
-  cask "docker-desktop"
+  cask "discord"
   cask "google-chrome"
   cask "imazing"
   cask "ledger-wallet"
@@ -99,6 +105,7 @@ if mac && !work
   cask "microsoft-word"
   cask "mimestream"
   cask "nvidia-geforce-now"
+  cask "orbstack"
   cask "tailscale-app"
   cask "tradingview"
   cask "transmission"
