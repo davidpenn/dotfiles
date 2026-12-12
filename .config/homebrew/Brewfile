@@ -115,6 +115,7 @@ if mac && !work
   cask "vlc"
   cask "whatsapp"
   cask "windows-app"
+  cask "yogurt"
   cask "zoom"
 
   # Mac App Store
