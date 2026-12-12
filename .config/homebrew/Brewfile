@@ -75,6 +75,7 @@ cask "1password" if mac
 cask "1password-cli" if mac
 
 # Web Browsers
+cask "ardia" if mac
 cask "firefox" if mac
 
 # Productivity & Utilities
