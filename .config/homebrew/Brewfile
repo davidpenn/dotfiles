@@ -43,6 +43,8 @@ brew "rust"
 brew "stow"
 brew "uv"
 brew "xcodegen" if mac
+cask "antigravity" if mac
+cask "antigravity-cli" if mac
 cask "claude-code"
 cask "codex"
 cask "steipete/tap/codexbar" if mac
