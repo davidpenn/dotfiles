@@ -30,11 +30,14 @@ brew "libpq", link: true
 cask "clickhouse" if mac
 
 # Development Tools
+brew "buf"
 brew "cmake"
 brew "gh"
+brew "git-delta"
 brew "go"
 brew "hunk"
 brew "just"
+brew "lazygit"
 brew "mise"
 brew "neovim"
 brew "opencode"
@@ -58,6 +61,7 @@ brew "yq"
 # CLI Utilities
 brew "dockutil" if mac
 brew "eza"
+brew "fd"
 brew "ffmpeg"
 brew "fzf"
 brew "httpie"
