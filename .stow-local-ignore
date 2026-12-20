@@ -1,6 +1,7 @@
 \.git
-\.DS_STORE
+\.DS_Store
 \.idea
 ^/justfile
 ^/UNLICENSE
 ^/README.md
+^/global-instructions.md

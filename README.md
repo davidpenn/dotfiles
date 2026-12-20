@@ -40,7 +40,7 @@ Installs everything in the Brewfile, including `stow` and `just`.
 just stow
 ```
 
-Equivalent to `stow -t $HOME .`. Start a new shell to pick up `~/.zshrc`; `zinit` and its plugins install themselves on first launch.
+Links `global-instructions.md` into the Claude, Codex, opencode, and Antigravity config directories, then runs `stow -t $HOME .`. Start a new shell to pick up `~/.zshrc`; `zinit` and its plugins install themselves on first launch.
 
 ### 5. Apply macOS defaults
 
@@ -60,7 +60,7 @@ sudo reboot
 
 | Command | Action |
 | --- | --- |
-| `just stow` | Symlink dotfiles into `$HOME` |
+| `just stow` | Symlink dotfiles and agent instructions into `$HOME` |
 | `just unstow` | Remove the symlinks |
 | `just defaults` | Apply macOS system defaults |
 | `brew bundle --file .config/homebrew/Brewfile` | Sync Homebrew packages |
