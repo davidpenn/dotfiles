@@ -43,13 +43,6 @@ console_title_template = '{{ if .Env.SSH_CONNECTION }}{{ .UserName }}@{{ .HostNa
   overflow = 'hidden'
 
   [[blocks.segments]]
-    type = 'aws'
-    style = 'plain'
-    foreground = '#FF9900'
-    background = 'transparent'
-    template = '{{ .Profile }}{{ if .Region }} ({{ .Region }}){{ end }}'
-
-  [[blocks.segments]]
     type = 'executiontime'
     style = 'plain'
     foreground = 'yellow'
