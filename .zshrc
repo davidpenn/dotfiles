@@ -98,6 +98,7 @@ alias vim="nvim"
 alias week="date +%V"
 alias ts="date +%s"
 
-if [[ -f ~/.extra ]]; then
-  source ~/.extra
+# Machine-local variables as KEY=value lines, shared with nushell.
+if [[ -f ~/.extra.env ]]; then
+  set -a; source ~/.extra.env; set +a
 fi

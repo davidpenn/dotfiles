@@ -35,6 +35,12 @@ for dir in [
   if ($dir | path exists) { path add $dir }
 }
 
+# Machine-local variables as KEY=value lines, shared with zsh.
+let extra = ($nu.home-dir | path join .extra.env)
+if ($extra | path exists) {
+  open $extra | load-env
+}
+
 $env.config.show_banner = false
 
 # History: per host under ~/.cache, like zsh. Sqlite, so single entries can
