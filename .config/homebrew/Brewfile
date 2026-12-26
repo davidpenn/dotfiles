@@ -4,7 +4,7 @@ work = Socket.gethostname.downcase.start_with?("ssc")
 mac = OS.mac?
 
 tap "docker/tap" if mac
-tap "steipete/tap" if mac
+tap "openai/tools" if mac && !work
 
 # Cloud & Infrastructure
 brew "ansible"
@@ -50,7 +50,6 @@ cask "antigravity" if mac
 cask "antigravity-cli" if mac
 cask "claude-code"
 cask "codex"
-cask "steipete/tap/codexbar" if mac
 cask "jetbrains-toolbox" if mac
 cask "rex-app" if mac
 cask "docker/tap/sbx" if mac
@@ -68,6 +67,7 @@ brew "httpie"
 brew "ipcalc"
 brew "jq"
 brew "mas" if mac
+brew "nushell"
 brew "oh-my-posh"
 brew "ripgrep"
 brew "ssh-copy-id"
@@ -103,6 +103,7 @@ end
 
 # Personal-only (skipped on ssc machines and Linux)
 if mac && !work
+  brew "openai/tools/tart"
   cask "discord"
   cask "google-chrome"
   cask "imazing"
