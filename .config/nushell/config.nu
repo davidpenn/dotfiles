@@ -1,5 +1,16 @@
-# Homebrew first, so the tools below resolve when nu is not started from zsh.
 use std/util "path add"
+
+# macOS builds the system PATH (/etc/paths, /etc/paths.d) with path_helper from
+# /etc/zprofile, which nu never reads. Do it here when nu is the login shell,
+# otherwise /usr/local/bin and friends are missing.
+if $nu.is-login and ("/usr/libexec/path_helper" | path exists) {
+  let system_path = (^/usr/libexec/path_helper -s | parse --regex '(?m)^PATH="(?<path>[^"]*)"')
+  if ($system_path | is-not-empty) {
+    $env.PATH = ($system_path.0.path | split row (char esep))
+  }
+}
+
+# Homebrew next, so the tools below resolve when nu is not started from zsh.
 for dir in [/home/linuxbrew/.linuxbrew /opt/homebrew] {
   if ($dir | path exists) { path add ($dir | path join sbin) ($dir | path join bin) }
 }
