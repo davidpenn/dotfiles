@@ -57,14 +57,53 @@ def fzf-history [] {
     | commandline edit --replace $in)
 }
 
-if (which fzf | is-not-empty) and (which sqlite3 | is-not-empty) {
+# Ctrl-G: jump to a directory commands were run in before, most recent first.
+# The list comes from the working directory nu records with each history entry.
+def --env fzf-cd-recent [] {
+  let dir = (try {
+    open $nu.history-path
+    | query db "select cwd from history where cwd is not null group by cwd order by max(id) desc"
+    | get cwd | where {|dir| $dir != $env.PWD and ($dir | path exists) } | str join "\n"
+    | ^fzf --scheme path --header "recent directories" | str trim
+  } catch { "" })
+  if ($dir | is-not-empty) { cd $dir }
+}
+
+# Alt-C: jump to a directory below the current one.
+def --env fzf-cd-below [] {
+  let dir = (try {
+    ^fd --type directory --hidden --exclude .git
+    | ^fzf --scheme path --header $"directories below ($env.PWD)" | str trim
+  } catch { "" })
+  if ($dir | is-not-empty) { cd $dir }
+}
+
+if (which fzf | is-not-empty) {
+  if (which sqlite3 | is-not-empty) {
+    $env.config.keybindings ++= [{
+      name: fzf_history
+      modifier: control
+      keycode: char_r
+      mode: [emacs vi_insert vi_normal]
+      event: { send: executehostcommand, cmd: "fzf-history" }
+    }]
+  }
   $env.config.keybindings ++= [{
-    name: fzf_history
+    name: fzf_cd_recent
     modifier: control
-    keycode: char_r
+    keycode: char_g
     mode: [emacs vi_insert vi_normal]
-    event: { send: executehostcommand, cmd: "fzf-history" }
+    event: { send: executehostcommand, cmd: "fzf-cd-recent" }
   }]
+  if (which fd | is-not-empty) {
+    $env.config.keybindings ++= [{
+      name: fzf_cd_below
+      modifier: alt
+      keycode: char_c
+      mode: [emacs vi_insert vi_normal]
+      event: { send: executehostcommand, cmd: "fzf-cd-below" }
+    }]
+  }
 }
 
 # Review the commands that have never succeeded (typos, wrong flags) in fzf
