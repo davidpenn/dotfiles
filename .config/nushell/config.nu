@@ -145,6 +145,7 @@ def history-clean [] {
 }
 
 # Aliases
+alias gr = cd (^git rev-parse --show-toplevel | str trim)
 alias k = kubectl
 alias l = ls -a
 alias ll = ls -al
